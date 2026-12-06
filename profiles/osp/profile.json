@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "osp",
+  "display_name": "OpenOS Project",
+  "core": {"compatibility": ">=1.0.0 <2.0.0", "pinned_revision": null},
+  "maturity": "fixture",
+  "capabilities": [],
+  "dependencies": [],
+  "policy_overlays": [],
+  "integrations": []
+}
