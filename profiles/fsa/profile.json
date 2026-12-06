@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "fsa",
+  "display_name": "Fork-Sync-All",
+  "core": {"compatibility": ">=1.0.0 <2.0.0", "pinned_revision": null},
+  "maturity": "fixture",
+  "capabilities": [],
+  "dependencies": ["fsa-global-authorization-gate-1011"],
+  "policy_overlays": [],
+  "integrations": ["fsa-engine-registry-1168", "fsa-mutation-engine-1240"]
+}
