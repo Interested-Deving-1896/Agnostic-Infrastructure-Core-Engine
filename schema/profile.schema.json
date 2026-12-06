@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine/blob/main/schema/profile.schema.json",
+  "title": "Agnostic Infrastructure Core Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "display_name", "core", "maturity", "capabilities"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compatibility"],
+      "properties": {
+        "compatibility": {"type": "string", "minLength": 1},
+        "pinned_revision": {"type": ["string", "null"]}
+      }
+    },
+    "maturity": {"enum": ["fixture", "planned", "partial", "verified", "deprecated"]},
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+          "status": {"enum": ["planned", "partial", "verified", "blocked", "unsupported"]},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "policy_overlays": {"type": "array", "items": {"type": "string"}},
+    "integrations": {"type": "array", "items": {"type": "string"}}
+  }
+}
